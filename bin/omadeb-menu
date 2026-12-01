@@ -164,7 +164,7 @@ show_style_menu() {
 }
 
 show_theme_menu() {
-  omadeb-launch-walker -m menus:omadebthemes --width 800 --minheight 400
+  omadeb-launch-walker -m menus:omadebthemes --width 800 --minheight 300 --maxheight 300
 }
 
 show_font_menu() {
@@ -185,7 +185,7 @@ show_font_family_menu() {
 }
 
 show_background_menu() {
-  omadeb-launch-walker -m menus:omadebBackgroundSelector --width 800 --minheight 400
+  omadeb-launch-walker -m menus:omadebBackgroundSelector --width 800 --minheight 300 --maxheight 300
 }
 
 show_about_menu() {
