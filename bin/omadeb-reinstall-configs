@@ -15,7 +15,11 @@ cp -R ~/.local/share/omadeb/config/* ~/.config/
 cp ~/.local/share/omadeb/default/bashrc ~/.bashrc
 echo '[[ -f ~/.bashrc ]] && . ~/.bashrc' | tee ~/.bash_profile >/dev/null
 
-$(bash $OMADEB_PATH/install/config/theme.sh)
+# Apply the current theme again to the fresh configs. User themes stay.
+theme_name=$(cat ~/.config/omadeb/current/theme.name 2>/dev/null || echo "tokyo-night")
+mkdir -p ~/.config/btop/themes
+ln -snf ~/.config/omadeb/current/theme/btop.theme ~/.config/btop/themes/current.theme
+omadeb-theme-set "$theme_name"
 
 omadeb-refresh-gnome
 omadeb-refresh-keybindings
