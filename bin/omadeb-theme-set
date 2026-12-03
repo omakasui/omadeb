@@ -9,8 +9,10 @@ if [[ -z $1 ]]; then
   exit 1
 fi
 
-CURRENT_THEME_PATH="$HOME/.config/omadeb/current/theme"
-NEXT_THEME_PATH="$HOME/.config/omadeb/current/next-theme"
+omadeb-state-setup >/dev/null
+
+CURRENT_THEME_PATH="$HOME/.local/state/omadeb/current/theme"
+NEXT_THEME_PATH="$HOME/.local/state/omadeb/current/next-theme"
 USER_THEMES_PATH="$HOME/.config/omadeb/themes"
 OMADEB_THEMES_PATH="$OMADEB_PATH/themes"
 
@@ -44,7 +46,7 @@ rm -rf "$CURRENT_THEME_PATH"
 mv "$NEXT_THEME_PATH" "$CURRENT_THEME_PATH"
 
 # Store theme name for reference
-echo "$THEME_NAME" > "$HOME/.config/omadeb/current/theme.name"
+echo "$THEME_NAME" > "$HOME/.local/state/omadeb/current/theme.name"
 
 # Change background with theme
 if [[ $OMADEB_THEME_SKIP_BACKGROUND != "1" ]]; then

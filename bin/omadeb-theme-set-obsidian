@@ -3,7 +3,7 @@
 # omadeb:summary=Sync Omadeb theme to all Obsidian vaults.
 # omadeb:hidden=true
 
-CURRENT_THEME_DIR="$HOME/.config/omadeb/current/theme"
+CURRENT_THEME_DIR="$HOME/.local/state/omadeb/current/theme"
 
 [[ -f $CURRENT_THEME_DIR/obsidian.css ]] || exit 0
 

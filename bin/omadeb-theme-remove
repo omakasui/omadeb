@@ -18,7 +18,7 @@ else
 fi
 
 THEMES_DIR="$HOME/.config/omadeb/themes"
-CURRENT_DIR="$HOME/.config/omadeb/current"
+CURRENT_DIR="$HOME/.local/state/omadeb/current"
 THEME_PATH="$THEMES_DIR/$THEME_NAME"
 
 # Ensure a theme was set
