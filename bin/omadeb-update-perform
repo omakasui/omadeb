@@ -25,6 +25,12 @@ exec > >(tee "/tmp/omadeb-update.log") 2>&1
 omadeb-update-keyring
 omadeb-update-system-pkgs
 omadeb-update-gnome-extensions
+
+# A 1.x install that pulled the 2.0 code converts its home first, after a summary.
+if [[ ! -f $HOME/.local/state/omadeb/upgraded-to-2 ]]; then
+  omadeb-upgrade-to-2
+fi
+
 omadeb-migrate
 omadeb-hook post-update
 omadeb-update-restart
