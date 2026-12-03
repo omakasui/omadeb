@@ -1,4 +1,5 @@
 run_logged $OMADEB_INSTALL/config/environment.sh
+run_logged $OMADEB_INSTALL/config/dotfiles.sh
 run_logged $OMADEB_INSTALL/config/config.sh
 run_logged $OMADEB_INSTALL/config/git.sh
 run_logged $OMADEB_INSTALL/config/branding.sh
