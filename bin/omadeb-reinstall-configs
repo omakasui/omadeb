@@ -11,9 +11,14 @@ if (( EUID == 0 )); then
 fi
 
 echo "Resetting all Omadeb configs"
+
+# Apps covered by omadeb-configs: each file is backed up, then reset.
+while read -r configs_app; do
+  omadeb dotfiles reset "$configs_app" --yes
+done < <(awk '$1 !~ /^#/ && NF { print $1 }' /usr/share/omadeb-configs/apps)
+
+# The other apps keep a copy from the Omadeb checkout.
 cp -R ~/.local/share/omadeb/config/* ~/.config/
-cp ~/.local/share/omadeb/default/bashrc ~/.bashrc
-echo '[[ -f ~/.bashrc ]] && . ~/.bashrc' | tee ~/.bash_profile >/dev/null
 
 # Apply the current theme again to the fresh configs. User themes stay.
 theme_name=$(cat ~/.local/state/omadeb/current/theme.name 2>/dev/null || echo "tokyo-night")
