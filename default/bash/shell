@@ -6,8 +6,4 @@ HISTFILESIZE="${HISTSIZE}"
 
 # Autocompletion
 source /usr/share/bash-completion/bash_completion
-
-# Set complete path
-export OMADEB_PATH="$HOME/.local/share/omadeb"
-export PATH="$OMADEB_PATH/bin:$PATH"
 set +h
