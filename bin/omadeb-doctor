@@ -76,6 +76,12 @@ check_packages() {
     fail "apt reports broken dependencies" "sudo apt-get -f install"
   fi
 
+  if package_installed omadeb-base; then
+    pass "omadeb-base is installed"
+  else
+    fail "omadeb-base is not installed" "omadeb pkg add omadeb-base"
+  fi
+
   if package_installed omadeb-configs; then
     pass "omadeb-configs is installed"
   else
