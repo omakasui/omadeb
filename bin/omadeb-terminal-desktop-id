@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# omadeb:summary=Print the desktop id of the terminal that xdg-terminal-exec opens.
+# omadeb:hidden=true
+
+# Same lookup order as xdg-terminal-exec: the user's folder, then
+# XDG_CONFIG_DIRS. The omadeb-configs default comes last for shells whose
+# XDG_CONFIG_DIRS lacks it.
+
+config_dirs=("${XDG_CONFIG_HOME:-$HOME/.config}")
+IFS=: read -ra system_dirs <<<"${XDG_CONFIG_DIRS:-/etc/xdg}"
+config_dirs+=("${system_dirs[@]}" /usr/share/omadeb-configs/xdg/config)
+
+for dir in "${config_dirs[@]}"; do
+  desktop_id=$(grep -vE '^($|#)' "$dir/xdg-terminals.list" 2>/dev/null | head -n 1)
+
+  if [[ -n $desktop_id ]]; then
+    echo "$desktop_id"
+    exit 0
+  fi
+done
+
+exit 1
