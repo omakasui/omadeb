@@ -11,7 +11,7 @@ if omadeb-pkg-present omakasui-archive-keyring omakasui-core-archive-keyring; th
   exit 0
 fi
 
-codename=$(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+codename=$(omadeb-version-codename)
 tmp_dir=$(mktemp -d)
 chmod 755 "$tmp_dir"
 trap 'rm -rf "$tmp_dir"' EXIT
