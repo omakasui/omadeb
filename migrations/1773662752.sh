@@ -14,8 +14,8 @@ cp -f $OMADEB_PATH/config/elephant/symbols.toml ~/.config/elephant/symbols.toml
 bash $OMADEB_PATH/install/config/walker-elephant.sh
 
 # Set omadeb next background to Super+Shift+Control
-omadeb-keybinding-remove 'Omadeb Background Next'
-omadeb-keybinding-add 'Omadeb Background Next' 'omadeb-menu background' '<Super><Control>space'
+omadeb-gnome-keybinding-drop 'Omadeb Background Next'
+omadeb-gnome-keybinding-add 'Omadeb Background Next' 'omadeb-menu background' '<Super><Control>space'
 
 bash $OMADEB_PATH/install/first-run/elephant.sh
 
