@@ -5,6 +5,12 @@
 
 set -e
 
+# The update runs in a pseudo-terminal recorded to the log: gum still sees a
+# terminal and draws its prompts, and the log gets everything shown.
+if [[ -z ${OMADEB_UPDATE_LOGGED:-} ]]; then
+  exec env OMADEB_UPDATE_LOGGED=1 script -qefc "$(printf '%q ' "$0" "$@")" /tmp/omadeb-update.log
+fi
+
 # One update at a time; see omadeb-update-lock.
 if [[ -z ${OMADEB_UPDATE_LOCKED:-} ]]; then
   exec omadeb-update-lock "$0" "$@"
@@ -17,10 +23,6 @@ fi
 
 # Ask for the sudo password once for the whole update.
 omadeb-update-authorize $$
-
-# Capture update logs (CLICOLOR_FORCE keeps gum styled when stdout is piped through tee)
-export CLICOLOR_FORCE=1
-exec > >(tee "/tmp/omadeb-update.log") 2>&1
 
 omadeb-update-keyring
 omadeb-update-system-pkgs
