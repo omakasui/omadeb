@@ -11,16 +11,16 @@ fi
 
 case "$1" in
 jetbrains-mono)
-  omadeb-pkg-remove fonts-jetbrains-mono
+  omadeb-pkg-drop fonts-jetbrains-mono
   ;;
 iafonts)
-  omadeb-pkg-remove fonts-ia-writer-mono
+  omadeb-pkg-drop fonts-ia-writer-mono
   ;;
 cascadia-mono)
-  omadeb-pkg-remove fonts-cascadia-mono-nf
+  omadeb-pkg-drop fonts-cascadia-mono-nf
   ;;
 mscore)
-  omadeb-pkg-remove ttf-mscorefonts-installer
+  omadeb-pkg-drop ttf-mscorefonts-installer
   ;;
 *)
   echo "Usage: omadeb-remove-font <font>" >&2

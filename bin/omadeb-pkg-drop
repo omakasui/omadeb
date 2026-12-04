@@ -5,7 +5,7 @@
 # omadeb:requires-sudo=true
 
 for pkg in "$@"; do
-  if dpkg -l | grep -q "$pkg"; then
+  if omadeb-pkg-present "$pkg"; then
     sudo apt-get -y remove --purge "$pkg"
   fi
 done
