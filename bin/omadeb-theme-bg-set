@@ -1,16 +1,25 @@
 #!/bin/bash
 
 # omadeb:summary=Set the current background image.
-# omadeb:args=<path-to-image> [zoom|center|stretch|fill|fit|spanned]
+# omadeb:args=<path-to-image> [zoom|centered|scaled|stretched|wallpaper|spanned|none]
 # omadeb:examples=omadeb theme bg set ~/Pictures/background.png
 
 if [[ -z $1 ]]; then
-  echo "Usage: omadeb-theme-bg-set <path-to-image> [zoom|center|stretch|fill|fit|spanned]" >&2
+  echo "Usage: omadeb-theme-bg-set <path-to-image> [zoom|centered|scaled|stretched|wallpaper|spanned|none]" >&2
   exit 1
 fi
 
 BACKGROUND=${1:-'file:///usr/share/desktop-base/active-theme/wallpaper/contents/images/1920x1080.svg'}
 ZOOM_FLAG=${2:-'zoom'}
+
+# The values GNOME accepts for org.gnome.desktop.background picture-options.
+case $ZOOM_FLAG in
+zoom | centered | scaled | stretched | wallpaper | spanned | none) ;;
+*)
+  echo "Unknown picture option: $ZOOM_FLAG" >&2
+  exit 1
+  ;;
+esac
 
 CURRENT_BACKGROUND_LINK="$HOME/.config/omadeb/current/background"
 
