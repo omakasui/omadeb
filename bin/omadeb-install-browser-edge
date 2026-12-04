@@ -7,5 +7,5 @@ echo "Installing Microsoft Edge..."
 
 omadeb-apt-source-add microsoft-edge || exit 1
 
-sudo apt-get update
+omadeb-apt update
 omadeb-pkg-add microsoft-edge-stable

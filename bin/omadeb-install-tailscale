@@ -7,7 +7,7 @@ echo "Installing Tailscale..."
 
 omadeb-apt-source-add tailscale || exit 1
 
-sudo apt-get update
+omadeb-apt update
 omadeb-pkg-add tailscale
 
 echo -e "\nStarting Tailscale..."

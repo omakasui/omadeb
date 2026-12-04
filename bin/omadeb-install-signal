@@ -6,5 +6,5 @@ echo "Installing Signal..."
 
 omadeb-apt-source-add signal-desktop || exit 1
 
-sudo apt-get update
+omadeb-apt update
 omadeb-pkg-add signal-desktop

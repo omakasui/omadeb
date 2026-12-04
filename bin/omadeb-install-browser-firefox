@@ -8,5 +8,5 @@ echo "Installing Firefox..."
 # Mozilla's repository, pinned above Debian's packages.
 omadeb-apt-source-add mozilla || exit 1
 
-sudo apt-get update
+omadeb-apt update
 omadeb-pkg-add firefox

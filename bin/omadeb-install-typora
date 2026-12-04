@@ -7,7 +7,7 @@ echo "Installing Typora..."
 
 omadeb-apt-source-add typora || exit 1
 
-sudo apt-get update
+omadeb-apt update
 omadeb-pkg-add typora
 
 # Add iA Typora theme

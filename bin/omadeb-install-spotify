@@ -6,7 +6,7 @@ echo "Installing Spotify..."
 
 omadeb-apt-source-add spotify || exit 1
 
-sudo apt-get update
+omadeb-apt update
 omadeb-pkg-add spotify-client
 
 # Create a desktop entry if it doesn't exist
