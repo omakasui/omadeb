@@ -21,7 +21,9 @@ text)
   omadeb-launch-editor ~/.config/omadeb/branding/about.txt >/dev/null 2>&1 && omadeb-launch-about >/dev/null 2>&1
   ;;
 reset)
-  cp "$OMADEB_PATH/icon.txt" ~/.config/omadeb/branding/about.txt && omadeb-launch-about >/dev/null 2>&1
+  # Without a custom logo About shows the distribution logo.
+  rm -f ~/.config/omadeb/branding/about.txt
+  omadeb-launch-about >/dev/null 2>&1
   ;;
 *)
   echo "Usage: omadeb-branding-about <image|text|reset>" >&2

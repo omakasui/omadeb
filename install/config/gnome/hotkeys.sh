@@ -102,7 +102,7 @@ omadeb-gnome-keybinding-add 'Editor' 'omadeb-launch-editor' '<Super><Shift>n'
 
 # Set webapps hotkeys
 omadeb-gnome-keybinding-add 'ChatGPT' 'omadeb-launch-webapp "https://chatgpt.com" "ChatGPT"' '<Super><Shift>a'
-omadeb-gnome-keybinding-add 'WhatsApp' 'omadeb-launch-webapp "WhatsApp" "https://web.whatsapp.com/" "WhatsApp"' '<Super><Shift><Alt>g'
+omadeb-gnome-keybinding-add 'WhatsApp' 'omadeb-launch-webapp "https://web.whatsapp.com/" "WhatsApp"' '<Super><Shift><Alt>g'
 omadeb-gnome-keybinding-add 'YouTube' 'omadeb-launch-webapp "https://youtube.com/" "YouTube"' '<Super><Shift>y'
 omadeb-gnome-keybinding-add 'GitHub' 'omadeb-launch-webapp "https://github.com/" "GitHub"' '<Super><Shift>h'
 

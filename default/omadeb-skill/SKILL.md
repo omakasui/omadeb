@@ -59,7 +59,7 @@ This directory contains Omadeb's source files managed by git. Any changes will b
 - Understand how omadeb commands work: `cat $(which omadeb-theme-set)`
 - See default configs before customizing: `cat ~/.local/share/omadeb/config/alacritty/alacritty.toml`
 - Check stock theme files to copy for customization
-- Browse available applications: `ls ~/.local/share/omadeb/applications/install/`
+- Browse available installers: `ls ~/.local/share/omadeb/bin/omadeb-install-*`
 
 **Always use these safe locations instead:**
 
@@ -307,7 +307,7 @@ Default font: **CaskaydiaMono Nerd Font**
 omadeb-pkg-add <package-name> # Install via apt
 omadeb-install-terminal <name> # Install and set default terminal
 
-# Available applications (in ~/.local/share/omadeb/applications/install/):
+# Available installers (omadeb-install-* in ~/.local/share/omadeb/bin):
 # - Browsers: brave, chromium, firefox, zen
 # - Dev tools: docker, neovim, visual-studio-code, cursor, zed, github-cli
 # - Terminals: alacritty, kitty
