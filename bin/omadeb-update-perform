@@ -21,6 +21,8 @@ if [[ -z ${OMADEB_UPDATE_AWAKE:-} ]]; then
   exec omadeb-update-stay-awake "$0" "$@"
 fi
 
+omadeb-update-requires-free-space
+
 # Ask for the sudo password once for the whole update.
 omadeb-update-authorize $$
 
