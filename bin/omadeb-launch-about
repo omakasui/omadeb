@@ -2,4 +2,12 @@
 
 # omadeb:summary=Launch the fastfetch TUI that gives information about the current system.
 
-omadeb-launch-tui bash -c 'fastfetch; read -n 1 -s'
+# A custom logo from omadeb-branding-about replaces the distribution logo.
+about_logo="$HOME/.config/omadeb/branding/about.txt"
+fastfetch_command="fastfetch"
+
+if [[ -s $about_logo ]]; then
+  fastfetch_command="fastfetch --logo-type file --logo '$about_logo'"
+fi
+
+omadeb-launch-tui bash -c "$fastfetch_command; read -n 1 -s"
