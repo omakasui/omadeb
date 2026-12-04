@@ -35,8 +35,9 @@ cd ~/.local/share/omadeb
 git fetch origin "${OMADEB_REF}" && git checkout "${OMADEB_REF}"
 cd -
 
-# Set channel based on branch (dev branch uses dev channel, everything else uses stable)
-if [[ $OMADEB_REF == "dev" ]]; then
+# Set channel based on branch: dev and the release candidate (rc) use the dev
+# packages, everything else uses stable.
+if [[ $OMADEB_REF == "dev" || $OMADEB_REF == "rc" ]]; then
   export OMADEB_CHANNEL=dev
 else
   export OMADEB_CHANNEL=stable

@@ -1,18 +1,40 @@
 #!/bin/bash
 
-# omadeb:summary=Set the Omadeb channel, which dictates what git branch and package repository is used.
-# omadeb:args=<stable|dev>
+# omadeb:summary=Set the Omadeb channel, which dictates what git branch and package repository is used, then update from it.
+# omadeb:args=<stable|rc|dev>
 # omadeb:requires-sudo=true
 
+set -e
+
 if (($# == 0)); then
-  echo "Usage: omadeb-channel-set [stable|dev]"
+  echo "Usage: omadeb-channel-set [stable|rc|dev]"
   exit 1
 else
   channel="$1"
 fi
 
+# The release candidate uses the dev packages: the release promotes them to stable.
 case "$channel" in
-"stable") omadeb-branch-set "main" && omadeb-refresh-apt "stable" ;;
-"dev") omadeb-branch-set "dev" && omadeb-refresh-apt "dev" ;;
-*) echo "Unknown channel: $channel"; exit 1; ;;
+  stable)
+    branch=main
+    packages=stable
+    ;;
+  rc)
+    branch=rc
+    packages=dev
+    ;;
+  dev)
+    branch=dev
+    packages=dev
+    ;;
+  *)
+    echo "Unknown channel: $channel"
+    exit 1
+    ;;
 esac
+
+omadeb-branch-set "$branch"
+omadeb-refresh-apt "$packages"
+
+# The new branch may hold migrations or a new layout: apply them right away.
+omadeb-update -y
