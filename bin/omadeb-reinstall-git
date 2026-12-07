@@ -18,6 +18,8 @@ case "$REMOTE_URL" in
   git@github.com:*) REMOTE_URL="https://github.com/${REMOTE_URL#git@github.com:}" ;;
 esac
 
-git clone --depth=1 --branch "$BRANCH" "$REMOTE_URL" ~/.local/share/omadeb-new >/dev/null
-mv $OMADEB_PATH ~/.local/share/omadeb-old
-mv ~/.local/share/omadeb-new $OMADEB_PATH
+rm -rf ~/.local/share/omadeb-new
+git clone --depth=1 --no-single-branch --branch "$BRANCH" "$REMOTE_URL" ~/.local/share/omadeb-new >/dev/null
+rm -rf ~/.local/share/omadeb-old
+mv "$OMADEB_PATH" ~/.local/share/omadeb-old
+mv ~/.local/share/omadeb-new "$OMADEB_PATH"
