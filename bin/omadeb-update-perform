@@ -17,4 +17,3 @@ omadeb-update-gnome-extensions
 omadeb-migrate
 omadeb-hook post-update
 omadeb-update-restart
-omadeb-update-logout
