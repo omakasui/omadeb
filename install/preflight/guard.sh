@@ -9,9 +9,8 @@ abort() {
 
 . /etc/os-release
 
-# Check if running on Debian 13+
-[[ $ID != "debian" ]] && abort "Debian 13 or higher"
-(( ${VERSION_ID%%.*} >= 13 )) 2>/dev/null || abort "Debian 13 or higher"
+# The Omakasui archive has packages for Debian 13 (trixie) only.
+[[ $ID != "debian" || $VERSION_CODENAME != "trixie" ]] && abort "Debian 13 (trixie)"
 
 # Must be x86 only to fully work
 ARCH=$(uname -m)
