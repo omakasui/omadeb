@@ -3,6 +3,7 @@
 # omadeb:summary=Install a font for use in the terminal and code editor.
 # omadeb:args=<font>
 # omadeb:examples=omadeb-install-font jetbrains-mono
+# omadeb:requires-sudo=true
 
 if [[ -z $1 ]]; then
   echo "Usage: omadeb-install-font <font>" >&2

@@ -2,6 +2,7 @@
 
 # omadeb:summary=Remove one of the supported fonts.
 # omadeb:args=<jetbrains-mono|iafonts|cascadia-mono|mscore>
+# omadeb:requires-sudo=true
 
 if [[ -z "$1" ]]; then
   echo "Usage: omadeb-remove-font <font>" >&2
