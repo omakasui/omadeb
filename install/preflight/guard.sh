@@ -11,7 +11,7 @@ abort() {
 
 # Check if running on Debian 13+
 [[ $ID != "debian" ]] && abort "Debian 13 or higher"
-[[ $(echo "$VERSION_ID >= 13" | bc) != "1" ]] && abort "Debian 13 or higher"
+(( ${VERSION_ID%%.*} >= 13 )) 2>/dev/null || abort "Debian 13 or higher"
 
 # Must be x86 only to fully work
 ARCH=$(uname -m)

@@ -20,18 +20,19 @@ else
     fi
 
     DEBIANSOURCES=/etc/apt/sources.list.d/debian.sources
+    CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
     if [ ! -f $DEBIANSOURCES ]; then
       echo "Creating $DEBIANSOURCES and adding the following:"
       cat <<EOF | sudo tee -a $DEBIANSOURCES
 Types: deb
 URIs: https://deb.debian.org/debian
-Suites: trixie trixie-updates
+Suites: $CODENAME $CODENAME-updates
 Components: main non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
 Types: deb
 URIs: https://security.debian.org/debian-security
-Suites: trixie-security
+Suites: $CODENAME-security
 Components: main non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
