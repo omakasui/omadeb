@@ -1,12 +1,16 @@
 #!/bin/bash
 
-# omadeb:summary=Reinstall all default Omadeb packages from the stable channel.
+# omadeb:summary=Reinstall all default Omadeb packages from the active channel.
 # omadeb:requires-sudo=true
 
 set -e
 
-# Set the package repository to the stable mirrors
-omadeb-refresh-apt
+# Repairs the sources on the channel already in use.
+if [[ $(omadeb-version-channel) == "dev" ]]; then
+  omadeb-refresh-apt dev
+else
+  omadeb-refresh-apt stable
+fi
 
 # Ensure all packages are installed
 mapfile -t packages < <(grep -v '^#' "$OMADEB_PATH/install/omadeb-base.packages" | grep -v '^$')

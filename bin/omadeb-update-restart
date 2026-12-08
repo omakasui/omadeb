@@ -1,18 +1,28 @@
 #!/bin/bash
 
-# omadeb:summary=Prompt for required reboot or service restarts after updates.
-
-if [[ -f $HOME/.local/state/omadeb/reboot-required ]]; then
-  echo
-  gum confirm "Updates require reboot. Ready?" && omadeb-system-reboot
-fi
+# omadeb:summary=Prompt for required reboot, logout or service restarts after updates.
 
 for file in "$HOME"/.local/state/omadeb/restart-*-required; do
   if [[ -f $file ]]; then
     filename=$(basename "$file")
-    service=$(echo "$filename" | sed 's/restart-\(.*\)-required/\1/')
+    service=${filename#restart-}
+    service=${service%-required}
+
     echo "Restarting $service"
     omadeb-state clear "$filename"
     omadeb-restart-"$service"
   fi
 done
+
+# Ours, or the system's after a kernel or libc upgrade.
+if [[ -f $HOME/.local/state/omadeb/reboot-required || -f /var/run/reboot-required ]]; then
+  echo
+  if gum confirm "Updates require reboot. Ready?"; then
+    omadeb-system-reboot
+  fi
+elif [[ -f $HOME/.local/state/omadeb/logout-required ]]; then
+  echo
+  if gum confirm "Updates require logout. Ready?"; then
+    omadeb-system-logout
+  fi
+fi

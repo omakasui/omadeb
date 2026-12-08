@@ -1,8 +1,3 @@
-# Ensure we have curl available
-if ! command -v curl &> /dev/null; then
-  omadeb-pkg-add curl
-fi
-
 # Some Debian installation methods have a broken APT configuration that prevents from installing packages.
 # This script checks for that and tries to fix it by creating a new APT sources file in /etc/apt/sources.list.d/ with the correct Debian repositories.
 
@@ -20,23 +15,29 @@ else
     fi
 
     DEBIANSOURCES=/etc/apt/sources.list.d/debian.sources
+    CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
     if [ ! -f $DEBIANSOURCES ]; then
       echo "Creating $DEBIANSOURCES and adding the following:"
       cat <<EOF | sudo tee -a $DEBIANSOURCES
 Types: deb
 URIs: https://deb.debian.org/debian
-Suites: trixie trixie-updates
+Suites: $CODENAME $CODENAME-updates
 Components: main non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
 Types: deb
 URIs: https://security.debian.org/debian-security
-Suites: trixie-security
+Suites: $CODENAME-security
 Components: main non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
     fi
   fi
+fi
+
+# Ensure we have curl available, now that the sources work
+if ! command -v curl &> /dev/null; then
+  omadeb-pkg-add curl
 fi
 
 # Add Omakasui APT repositories: the keyring packages install the signing keys
