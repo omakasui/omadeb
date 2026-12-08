@@ -15,6 +15,32 @@ ascii_art='
 clear
 echo -e "\n$ascii_art\n"
 
+# Some Debian installs (netinst without a network mirror) have no Debian
+# sources: git cannot be installed until they exist. Same repair as
+# install/helpers/mirror.sh, which boot.sh cannot run before the clone.
+if [[ ! -f /etc/apt/sources.list.d/debian.sources && ! -f /etc/apt/sources.list.d/proxmox.sources ]] &&
+  ! grep -qs "debian.org" /etc/apt/sources.list; then
+  codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
+
+  if [[ -f /etc/apt/sources.list ]]; then
+    sudo mv /etc/apt/sources.list /etc/apt/sources.list.orig
+  fi
+
+  sudo tee /etc/apt/sources.list.d/debian.sources >/dev/null <<EOF
+Types: deb
+URIs: https://deb.debian.org/debian
+Suites: $codename $codename-updates
+Components: main non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: https://security.debian.org/debian-security
+Suites: $codename-security
+Components: main non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
+fi
+
 # unattended-upgrades can hold the package lock for minutes after boot.
 echo "Installing git: this waits if the system is still installing updates..."
 sudo apt-get -o DPkg::Lock::Timeout=600 update >/dev/null
