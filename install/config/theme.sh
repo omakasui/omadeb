@@ -1,7 +1,4 @@
-# Setup user theme folder
-if [[ -d ~/.config/omadeb/themes ]]; then
-  rm -rf ~/.config/omadeb/themes
-fi
+# User themes live here; a reinstall keeps them.
 mkdir -p ~/.config/omadeb/themes
 
 # Set initial theme
