@@ -2,4 +2,4 @@
 
 # omadeb:summary=Get the current terminal emulator in use.
 
-grep -E '^[^#]' ~/.config/xdg-terminals.list 2>/dev/null | head -n 1 | sed 's/\.desktop$//'
+omadeb-terminal-desktop-id | sed 's/\.desktop$//'
