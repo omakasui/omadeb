@@ -156,7 +156,7 @@ show_toggle_menu() {
 show_style_menu() {
   case $(menu "Style" "󰸌  Theme\n  Font\n  Background\n  About") in
   *Theme*) show_theme_menu ;;
-  *Font*) show_font_menu ;;
+  *Font*) show_font_family_menu ;;
   *Background*) show_background_menu ;;
   *About*) show_about_menu ;;
   *) show_main_menu ;;
@@ -165,14 +165,6 @@ show_style_menu() {
 
 show_theme_menu() {
   omadeb-launch-walker -m menus:omadebthemes --width 800 --minheight 300 --maxheight 300
-}
-
-show_font_menu() {
-  case $(menu "Font" "  Family\n󰧴  Size") in
-  *Family*) show_font_family_menu ;;
-  *Size*) present_terminal omadeb-font-size-set ;;
-  *) show_main_menu ;;
-  esac
 }
 
 show_font_family_menu() {
@@ -198,10 +190,8 @@ show_about_menu() {
 }
 
 show_setup_menu() {
-  case $(menu "Setup" "󰤆  System Sleep\n  Folders\n  Keybindings\n󰓎  Defaults\n󰊢  Git\n󰱔  DNS\n  Config") in
+  case $(menu "Setup" "󰤆  System Sleep\n󰓎  Defaults\n󰊢  Git\n󰱔  DNS\n  Config") in
   *System*) show_setup_system_menu ;;
-  *Folders*) show_setup_folders_menu ;;
-  *Keybindings*) show_setup_keybindings_menu ;;
   *Defaults*) show_setup_default_menu ;;
   *Git*) present_terminal omadeb-setup-git ;;
   *DNS*) present_terminal omadeb-setup-dns ;;
@@ -232,22 +222,6 @@ show_setup_system_menu() {
   *Suspend*) omadeb-toggle-suspend ;;
   *"Enable Sudoless Docker"*) present_terminal omadeb-setup-sudoless-docker ;;
   *"Disable Sudoless Docker"*) present_terminal omadeb-remove-sudoless-docker ;;
-  *) show_setup_menu ;;
-  esac
-}
-
-show_setup_folders_menu() {
-  case $(menu "Folders" "󰮝  Add\n󰮞  Remove") in
-  *Add*) present_terminal omadeb-gnome-grid-folder-add ;;
-  *Remove*) present_terminal omadeb-gnome-grid-folder-drop ;;
-  *) show_setup_menu ;;
-  esac
-}
-
-show_setup_keybindings_menu() {
-  case $(menu "Keybindings" "   Add\n   Remove") in
-  *Add*) present_terminal omadeb-gnome-keybinding-add ;;
-  *Remove*) present_terminal omadeb-gnome-keybinding-drop ;;
   *) show_setup_menu ;;
   esac
 }
@@ -622,15 +596,15 @@ show_remove_ai_menu() {
 show_update_menu() {
   local brand_name=$(omadeb-branding-name)
 
-  case $(menu "Update" "󰟢  $brand_name\n󰔫  Channel\n  Config\n󰸌  Themes\n  Process\n󰇅  Hardware\n  Firmware\n  Password") in
+  case $(menu "Update" "󰟢  $brand_name\n󰔫  Channel\n  Config\n󰸌  Themes\n󰌧  Restart Walker\n󰇅  Restart Audio\n  Firmware\n  Password") in
   *$brand_name*) present_terminal omadeb-update ;;
   *Channel*) show_update_channel_menu ;;
   *Config*) show_update_config_menu ;;
   *Themes*) present_terminal omadeb-theme-update ;;
-  *Process*) show_update_process_menu ;;
-  *Hardware*) show_update_hardware_menu ;;
+  *Walker*) omadeb-restart-walker ;;
+  *Audio*) present_terminal omadeb-restart-pipewire ;;
   *Firmware*) present_terminal omadeb-update-firmware ;;
-  *Password*) show_update_password_menu ;;
+  *Password*) present_terminal passwd ;;
   *) show_main_menu ;;
   esac
 }
@@ -653,27 +627,6 @@ show_update_config_menu() {
   *Starship*) present_terminal omadeb-refresh-config starship.toml ;;
   *Tmux*) present_terminal omadeb-refresh-tmux ;;
   *Walker*) present_terminal omadeb-refresh-walker ;;
-  *) show_update_menu ;;
-  esac
-}
-
-show_update_process_menu() {
-  case $(menu "Restart" "󰌧  Walker") in
-  *Walker*) omadeb-restart-walker ;;
-  *) show_update_menu ;;
-  esac
-}
-
-show_update_hardware_menu() {
-  case $(menu "Restart" "  Audio") in
-  *Audio*) present_terminal omadeb-restart-pipewire ;;
-  *) show_update_menu ;;
-  esac
-}
-
-show_update_password_menu() {
-  case $(menu "Update Password" "  User") in
-  *User*) present_terminal passwd ;;
   *) show_update_menu ;;
   esac
 }
