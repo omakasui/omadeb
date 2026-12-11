@@ -51,7 +51,6 @@ if ! command -v git &>/dev/null; then
   exit 1
 fi
 
-# Use custom repo if specified, otherwise use default
 OMADEB_REPO="${OMADEB_REPO:-omakasui/omadeb}"
 
 OMADEB_BRAND="${OMADEB_BRAND:-Omadeb}"
@@ -72,9 +71,10 @@ if ! git fetch origin "${OMADEB_REF}" || ! git checkout "${OMADEB_REF}"; then
 fi
 cd -
 
-# Set channel based on branch: dev and the release candidate (rc) use the dev
-# packages, everything else uses stable.
-if [[ $OMADEB_REF == "dev" || $OMADEB_REF == "rc" ]]; then
+# dev and rc use the dev packages, other branches stable; OMADEB_CHANNEL wins.
+if [[ -n ${OMADEB_CHANNEL:-} ]]; then
+  export OMADEB_CHANNEL
+elif [[ $OMADEB_REF == "dev" || $OMADEB_REF == "rc" ]]; then
   export OMADEB_CHANNEL=dev
 else
   export OMADEB_CHANNEL=stable
