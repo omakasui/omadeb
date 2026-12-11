@@ -3,16 +3,15 @@
 # omadeb:summary=Overwrite the GDM theme with the Omadeb default.
 # omadeb:requires-sudo=true
 
-# The settings go in the gdm dconf system database, never in
-# /etc/gdm3/greeter.dconf-defaults: gdm3 manages it with ucf, and every gdm3
-# upgrade that changes it would stop on a question.
+# Settings go to the gdm dconf database, not /etc/gdm3/greeter.dconf-defaults:
+# ucf would stop gdm3 upgrades on a question.
 
 set -e
 
 OMADEB_PATH="$HOME/.local/share/omadeb"
 
 sudo mkdir -p /usr/share/pixmaps/omadeb
-sudo cp "$OMADEB_PATH/default/gdm/logo.png" /usr/share/pixmaps/omadeb/gdm-logo.png
+sudo cp "$OMADEB_PATH/default/plymouth/logo.png" /usr/share/pixmaps/omadeb/gdm-logo.png
 sudo cp "$OMADEB_PATH/default/gdm/background.png" /usr/share/pixmaps/omadeb/gdm-background.png
 
 sudo mkdir -p /etc/dconf/db/gdm.d/locks
