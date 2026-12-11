@@ -198,11 +198,12 @@ show_about_menu() {
 }
 
 show_setup_menu() {
-  case $(menu "Setup" "󰤆  System Sleep\n  Folders\n  Keybindings\n󰓎  Defaults\n󰱔  DNS\n  Config") in
+  case $(menu "Setup" "󰤆  System Sleep\n  Folders\n  Keybindings\n󰓎  Defaults\n󰊢  Git\n󰱔  DNS\n  Config") in
   *System*) show_setup_system_menu ;;
   *Folders*) show_setup_folders_menu ;;
   *Keybindings*) show_setup_keybindings_menu ;;
   *Defaults*) show_setup_default_menu ;;
+  *Git*) present_terminal omadeb-setup-git ;;
   *DNS*) present_terminal omadeb-setup-dns ;;
   *Config*) show_setup_config_menu ;;
   *) show_main_menu ;;
@@ -354,7 +355,7 @@ show_setup_config_menu() {
 }
 
 show_install_menu() {
-  case $(menu "Install" "  Package\n  Web App\n  TUI\n  Service\n  Browser\n  Utility\n  Style\n󰵮  Development\n  Editor\n  Terminal\n󱚤  AI") in
+  case $(menu "Install" "  Package\n  Web App\n  TUI\n  Service\n  Browser\n  Utility\n  Style\n󰵮  Development\n  Editor\n  Terminal\n󱚤  AI\n󰏓  Preinstalls") in
   *Package*) terminal omadeb-pkg-install ;;
   *Web*) present_terminal omadeb-webapp-install ;;
   *TUI*) present_terminal omadeb-tui-install ;;
@@ -366,15 +367,16 @@ show_install_menu() {
   *Editor*) show_install_editor_menu ;;
   *Terminal*) show_install_terminal_menu ;;
   *AI*) show_install_ai_menu ;;
+  *Preinstalls*) present_terminal omadeb-install-preinstalls ;;
   *) show_main_menu ;;
   esac
 }
 
 show_install_service_menu() {
   case $(menu "Install" "  Bitwarden\n  Dropbox\n  Spotify") in
-  *Bitwarden*) install "Bitwarden" "bitwarden" ;;
-  *Dropbox*) install "Dropbox" "nautilus-dropbox" ;;
-  *Spotify*) present_terminal omadeb-install-spotify ;;
+  *Bitwarden*) present_terminal "omadeb-install-service bitwarden" ;;
+  *Dropbox*) present_terminal "omadeb-install-service dropbox" ;;
+  *Spotify*) present_terminal "omadeb-install-service spotify" ;;
   *) show_install_menu ;;
   esac
 }
@@ -493,16 +495,38 @@ show_install_ai_menu() {
 }
 
 show_remove_menu() {
-  case $(menu "Remove" "  Package\n  Web App\n  TUI\n  Style\n  Browser\n󰵮  Development\n󱚤  AI\n󰏓  Preinstalls") in
+  case $(menu "Remove" "  Package\n  Web App\n  TUI\n  Service\n  Browser\n  Utility\n  Style\n󰵮  Development\n  Editor\n  Terminal\n󱚤  AI\n󰏓  Preinstalls") in
   *Package*) terminal omadeb-pkg-remove ;;
   *Web*) present_terminal omadeb-webapp-remove ;;
   *TUI*) present_terminal omadeb-tui-remove ;;
-  *Style*) show_remove_style_menu ;;
+  *Service*) show_remove_service_menu ;;
   *Browser*) show_remove_browser_menu ;;
+  *Utility*) show_remove_utility_menu ;;
+  *Style*) show_remove_style_menu ;;
   *Development*) show_remove_development_menu ;;
+  *Editor*) show_remove_editor_menu ;;
+  *Terminal*) show_remove_terminal_menu ;;
   *AI*) show_remove_ai_menu ;;
   *Preinstalls*) present_terminal omadeb-remove-preinstalls ;;
   *) show_main_menu ;;
+  esac
+}
+
+show_remove_service_menu() {
+  case $(menu "Remove" "  Bitwarden\n  Dropbox\n  Spotify") in
+  *Bitwarden*) present_terminal "omadeb-remove-service bitwarden" ;;
+  *Dropbox*) present_terminal "omadeb-remove-service dropbox" ;;
+  *Spotify*) present_terminal "omadeb-remove-service spotify" ;;
+  *) show_remove_menu ;;
+  esac
+}
+
+show_remove_utility_menu() {
+  case $(menu "Remove" "  Flameshot\n  Pinta\n  Starship") in
+  *Flameshot*) remove "Flameshot" "flameshot" ;;
+  *Pinta*) remove "Pinta" "pinta" ;;
+  *Starship*) remove "Starship" "starship" ;;
+  *) show_remove_menu ;;
   esac
 }
 
@@ -568,6 +592,23 @@ show_remove_elixir_menu() {
   *Elixir*) present_terminal "omadeb-remove-dev-env elixir" ;;
   *Phoenix*) present_terminal "omadeb-remove-dev-env phoenix" ;;
   *) show_remove_development_menu ;;
+  esac
+}
+
+show_remove_editor_menu() {
+  case $(menu "Remove" "  VSCode\n  Zed\n  Emacs") in
+  *VSCode*) present_terminal "omadeb-remove-editor vscode" ;;
+  *Zed*) present_terminal "omadeb-remove-editor zed" ;;
+  *Emacs*) present_terminal "omadeb-remove-editor emacs" ;;
+  *) show_remove_menu ;;
+  esac
+}
+
+show_remove_terminal_menu() {
+  case $(menu "Remove" "  Ghostty\n  Kitty") in
+  *Ghostty*) present_terminal "omadeb-remove-terminal ghostty" ;;
+  *Kitty*) present_terminal "omadeb-remove-terminal kitty" ;;
+  *) show_remove_menu ;;
   esac
 }
 

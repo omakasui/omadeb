@@ -1,0 +1,39 @@
+#!/bin/bash
+
+# omadeb:summary=Remove an editor installed from the Omadeb menu; EDITOR falls back to Neovim if it was the default.
+# omadeb:args=<vscode|zed|emacs>
+# omadeb:examples=omadeb remove editor zed
+# omadeb:requires-sudo=true
+
+# omadeb-default-editor writes EDITOR into ~/.bashrc.
+unset_default_editor() {
+  local editor="$1"
+
+  if [[ -f $HOME/.bashrc ]] && grep -qx "export EDITOR=$editor" "$HOME/.bashrc"; then
+    omadeb-env-remove EDITOR >/dev/null
+  fi
+}
+
+case $1 in
+vscode)
+  echo "Removing VSCode..."
+  unset_default_editor code
+  omadeb-pkg-drop code
+  omadeb-apt-source-remove vscode
+  ;;
+zed)
+  echo "Removing Zed..."
+  unset_default_editor zeditor
+  omadeb-pkg-drop zed
+  ;;
+emacs)
+  echo "Removing Doom Emacs..."
+  unset_default_editor emacs
+  omadeb-pkg-drop emacs emacs-gtk
+  rm -rf ~/.config/emacs ~/.emacs.d ~/.config/doom
+  ;;
+*)
+  echo "Usage: omadeb-remove-editor <vscode|zed|emacs>"
+  exit 1
+  ;;
+esac
