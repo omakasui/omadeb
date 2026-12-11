@@ -50,3 +50,13 @@ run_logged() {
 
   unset CURRENT_SCRIPT
 }
+
+# Run a script only on the given distro codename (e.g. noble, resolute, trixie).
+run_logged_on() {
+  local codename="$1"
+  shift
+
+  if [[ $(omadeb-version-codename) == "$codename" ]]; then
+    run_logged "$@"
+  fi
+}
