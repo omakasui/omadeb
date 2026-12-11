@@ -2,6 +2,11 @@
 
 # omadeb:summary=Run all pending migrations to bring the system in line with the installed version.
 
+# One update at a time; see omadeb-update-lock.
+if [[ -z ${OMADEB_UPDATE_LOCKED:-} ]]; then
+  exec omadeb-update-lock "$0" "$@"
+fi
+
 # Where we store an empty file for each migration that has already been performed.
 STATE_DIR="$HOME/.local/state/omadeb/migrations"
 mkdir -p "$STATE_DIR"
