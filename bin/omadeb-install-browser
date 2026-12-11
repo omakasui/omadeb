@@ -3,54 +3,40 @@
 # omadeb:summary=Install a supported browser
 # omadeb:args=<chrome|brave|edge|firefox|zen>
 # omadeb:examples=omadeb install browser firefox | omadeb install browser brave
+# omadeb:requires-sudo=true
 
-setup_policy_directory() {
-  sudo mkdir -p "$1"
-}
+# Installs a browser from its vendor's apt source.
+install_from_source() {
+  local source="$1"
+  local package="$2"
 
-announce_browser_installed() {
-  echo ""
-  echo "$1 browser installed. Make it the default via Setup > Defaults > Browser."
-}
-
-copy_chromium_flags() {
-  mkdir -p ~/.config
-  cp -f "${OMADEB_PATH:-$HOME/.local/share/omadeb}/config/chromium-flags.conf" "$1"
-}
-
-setup_firefox_wayland() {
-  mkdir -p ~/.config/environment.d
-  echo "MOZ_ENABLE_WAYLAND=1" > ~/.config/environment.d/omadeb-firefox-wayland.conf
+  omadeb-apt-source-add "$source" || exit 1
+  omadeb-apt update
+  omadeb-pkg-add "$package" || exit 1
 }
 
 case $1 in
 chrome)
-  omadeb-install-browser-chrome || exit 1
-
-  setup_policy_directory /etc/opt/chrome/policies/managed
-  copy_chromium_flags ~/.config/chrome-flags.conf
-  announce_browser_installed "Chrome"
+  echo "Installing Google Chrome..."
+  install_from_source google-chrome google-chrome-stable
+  name="Chrome"
   ;;
 edge)
-  omadeb-install-browser-edge || exit 1
-
-  setup_policy_directory /etc/opt/edge/policies/managed
-  copy_chromium_flags ~/.config/microsoft-edge-stable-flags.conf
-  announce_browser_installed "Edge"
+  echo "Installing Microsoft Edge..."
+  install_from_source microsoft-edge microsoft-edge-stable
+  name="Edge"
   ;;
 brave)
-  omadeb-install-browser-brave || exit 1
-
-  setup_policy_directory /etc/brave/policies/managed
-  copy_chromium_flags ~/.config/brave-flags.conf
-  announce_browser_installed "Brave"
+  echo "Installing Brave..."
+  install_from_source brave-browser brave-browser
+  name="Brave"
   ;;
 firefox)
-  omadeb-install-browser-firefox || exit 1
-
-  # The policies come from omadeb-settings, in /etc/firefox/policies.
-  setup_firefox_wayland
-  announce_browser_installed "Firefox"
+  # Mozilla's repository, pinned above Debian's packages.
+  # The policies come from omadeb-base, in /etc/firefox/policies.
+  echo "Installing Firefox..."
+  install_from_source mozilla firefox
+  name="Firefox"
   ;;
 zen)
   echo "Installing Zen..."
@@ -58,11 +44,13 @@ zen)
 
   # Zen reads policies from its own folder: the same ones as Firefox.
   sudo install -D -m 0644 /etc/firefox/policies/policies.json /opt/zen-browser/distribution/policies.json
-  setup_firefox_wayland
-  announce_browser_installed "Zen"
+  name="Zen"
   ;;
 *)
-  echo "Usage: omadeb-install-browser <chrome|brave|edge|firefox|zen>"
+  echo "Usage: omadeb-install-browser <chrome|brave|edge|firefox|zen>" >&2
   exit 1
   ;;
 esac
+
+echo ""
+echo "$name browser installed. Make it the default via Setup > Defaults > Browser."
