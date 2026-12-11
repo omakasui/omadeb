@@ -292,7 +292,6 @@ gsettings get org.gnome.settings-daemon.plugins.media-keys custom-keybindings
 omadeb-font-list               # Available fonts
 omadeb-font-current            # Current font
 omadeb-font-set <name>         # Change font
-omadeb-font-size-current       # Current font size
 omadeb-font-size-set <size>    # Change font size
 ```
 
@@ -352,9 +351,6 @@ omadeb-refresh-config <config-file>
 
 # Refresh all GNOME settings
 omadeb-refresh-gnome
-
-# Check for updates
-omadeb-update-available
 ```
 
 ## Decision Framework

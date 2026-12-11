@@ -1,2 +1,2 @@
 echo "Updating Fastfetch configuration..."
-omadeb-refresh-fastfetch
+omadeb-refresh-config fastfetch/config.jsonc
