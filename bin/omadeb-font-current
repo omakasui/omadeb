@@ -3,22 +3,11 @@
 # omadeb:summary=Show current monospace font
 # omadeb:examples=omadeb font current
 
-CURRENT_TERMINAL=$(omadeb-terminal-current)
+# Set with omadeb-font-set; otherwise the default omadeb-font-apply writes.
+font_file="$HOME/.local/state/omadeb/current/font/name"
 
-if [[ -z $CURRENT_TERMINAL ]]; then
-  echo "No terminal found"
-  exit 1
+if [[ -f $font_file ]]; then
+  cat "$font_file"
+else
+  echo "CaskaydiaMono Nerd Font"
 fi
-
-case "${CURRENT_TERMINAL,,}" in
-  alacritty)
-    grep -oP 'family\s*=\s*"\K[^"]+' ~/.config/alacritty/alacritty.toml | head -n1
-    ;;
-  kitty)
-    grep -oP '^font_family\s+\K.*' ~/.config/kitty/kitty.conf | head -n1
-    ;;
-  *)
-    echo "Unsupported terminal: $CURRENT_TERMINAL"
-    exit 1
-    ;;
-esac
