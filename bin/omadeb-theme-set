@@ -116,6 +116,5 @@ omadeb-restart-opencode
 omadeb-theme-set-gnome
 omadeb-theme-set-gnome-extensions
 omadeb-theme-set-vscode
-omadeb-theme-set-obsidian
 
 omadeb-hook theme-set "$THEME_NAME" >/dev/null
