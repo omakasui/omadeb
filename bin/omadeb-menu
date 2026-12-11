@@ -212,14 +212,25 @@ show_setup_menu() {
 show_setup_system_menu() {
   local options=""
 
- if omadeb-toggle-enabled suspend-off; then
+  if omadeb-toggle-enabled suspend-off; then
     options="$options󰒲  Enable Suspend"
   else
     options="$options󰒲  Disable Suspend"
   fi
 
+  # Offer the change the account's groups can still make.
+  if omadeb-cmd-present docker; then
+    if omadeb-sudo-docker --configured; then
+      options="$options\n  Enable Sudoless Docker"
+    else
+      options="$options\n  Disable Sudoless Docker"
+    fi
+  fi
+
   case $(menu "System" "$options") in
   *Suspend*) omadeb-toggle-suspend ;;
+  *"Enable Sudoless Docker"*) present_terminal omadeb-setup-sudoless-docker ;;
+  *"Disable Sudoless Docker"*) present_terminal omadeb-remove-sudoless-docker ;;
   *) show_setup_menu ;;
   esac
 }

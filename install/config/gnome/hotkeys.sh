@@ -94,7 +94,7 @@ omadeb-gnome-keybinding-add 'Browser' 'omadeb-launch-browser --new-window' '<Shi
 omadeb-gnome-keybinding-add 'Browser (alternate)' 'omadeb-launch-browser --new-window' '<Shift><Super>Return'
 omadeb-gnome-keybinding-add 'Browser (private)' 'omadeb-launch-browser --private' '<Shift><Alt><Super>b'
 omadeb-gnome-keybinding-add 'File manager' 'nautilus --new-window' '<Shift><Super>f'
-omadeb-gnome-keybinding-add 'Docker' 'omadeb-launch-tui lazydocker' '<Super><Shift>d'
+omadeb-gnome-keybinding-add 'Docker' 'omadeb-launch-tui omadeb-launch-docker-tui' '<Super><Shift>d'
 omadeb-gnome-keybinding-add 'Music' 'spotify' '<Super><Shift>m'
 omadeb-gnome-keybinding-add 'Editor' 'omadeb-launch-editor' '<Super><Shift>n'
 
