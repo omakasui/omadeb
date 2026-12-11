@@ -9,8 +9,10 @@ if [[ -z $1 ]]; then
   exit 1
 fi
 
-CURRENT_THEME_PATH="$HOME/.config/omadeb/current/theme"
-NEXT_THEME_PATH="$HOME/.config/omadeb/current/next-theme"
+omadeb-state-setup >/dev/null
+
+CURRENT_THEME_PATH="$HOME/.local/state/omadeb/current/theme"
+NEXT_THEME_PATH="$HOME/.local/state/omadeb/current/next-theme"
 USER_THEMES_PATH="$HOME/.config/omadeb/themes"
 OMADEB_THEMES_PATH="$OMADEB_PATH/themes"
 
@@ -102,8 +104,25 @@ rm -rf "$CURRENT_THEME_PATH"
 mv "$NEXT_THEME_PATH" "$CURRENT_THEME_PATH"
 
 # Store theme name for reference
-echo "$THEME_NAME" > "$HOME/.config/omadeb/current/theme.name"
+echo "$THEME_NAME" > "$HOME/.local/state/omadeb/current/theme.name"
 
+# Apps that pick a theme by name read "current" from their own folder.
+# A real file there is the user's own theme: leave it alone.
+link_app_theme() {
+  local theme_file="$1"
+  local app_link="$2"
+
+  if [[ -e $app_link && ! -L $app_link ]]; then
+    return 0
+  fi
+
+  mkdir -p "$(dirname "$app_link")"
+  ln -snf "$CURRENT_THEME_PATH/$theme_file" "$app_link"
+}
+
+link_app_theme btop.theme "$HOME/.config/btop/themes/current.theme"
+
+# Change background with theme
 if [[ $OMADEB_THEME_SKIP_BACKGROUND != "1" ]]; then
   omadeb-theme-bg-next
 fi

@@ -1,5 +1,5 @@
 # Dynamic theme colors
-config-file = ?"~/.config/omadeb/current/theme/ghostty.conf"
+config-file = ?"~/.local/state/omadeb/current/theme/ghostty.conf"
 
 # Font
 font-family = "CaskaydiaMono Nerd Font"

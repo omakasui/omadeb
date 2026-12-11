@@ -5,7 +5,7 @@
 
 TEMPLATES_DIR="$OMADEB_PATH/default/themed"
 USER_TEMPLATES_DIR="$HOME/.config/omadeb/themed"
-NEXT_THEME_DIR="$HOME/.config/omadeb/current/next-theme"
+NEXT_THEME_DIR="$HOME/.local/state/omadeb/current/next-theme"
 COLORS_FILE="$NEXT_THEME_DIR/colors.toml"
 
 hex_to_rgb() {
