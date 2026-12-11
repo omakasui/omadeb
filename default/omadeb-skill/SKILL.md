@@ -341,6 +341,9 @@ omadeb-system-lock         # Lock screen
 ## Troubleshooting
 
 ```bash
+# Start here: what is off, with the command that fixes it (read-only)
+omadeb-doctor
+
 # Reset specific config to defaults
 omadeb-refresh-<app>
 
