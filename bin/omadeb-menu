@@ -194,9 +194,20 @@ show_setup_menu() {
   *System*) show_setup_system_menu ;;
   *Defaults*) show_setup_default_menu ;;
   *Git*) present_terminal omadeb-setup-git ;;
-  *DNS*) present_terminal omadeb-setup-dns ;;
+  *DNS*) show_setup_dns_menu ;;
   *Config*) show_setup_config_menu ;;
   *) show_main_menu ;;
+  esac
+}
+
+show_setup_dns_menu() {
+  local provider=""
+
+  provider=$(menu "DNS" "Cloudflare\nGoogle\nDHCP\nCustom" "" "$(omadeb-dns)")
+
+  case "$provider" in
+  Cloudflare | Google | DHCP | Custom) present_terminal "omadeb-dns $provider" ;;
+  *) show_setup_menu ;;
   esac
 }
 
@@ -220,8 +231,8 @@ show_setup_system_menu() {
 
   case $(menu "System" "$options") in
   *Suspend*) omadeb-toggle-suspend ;;
-  *"Enable Sudoless Docker"*) present_terminal omadeb-setup-sudoless-docker ;;
-  *"Disable Sudoless Docker"*) present_terminal omadeb-remove-sudoless-docker ;;
+  *"Enable Sudoless Docker"*) present_terminal omadeb-setup-security-sudoless-docker ;;
+  *"Disable Sudoless Docker"*) present_terminal omadeb-remove-security-sudoless-docker ;;
   *) show_setup_menu ;;
   esac
 }
@@ -445,9 +456,9 @@ show_install_elixir_menu() {
 
 show_install_editor_menu() {
   case $(menu "Install" "  VSCode\n  Zed\n  Emacs") in
-  *VSCode*) present_terminal omadeb-install-vscode ;;
-  *Zed*) install "Zed" "zed" ;;
-  *Emacs*) present_terminal "omadeb-install-doom-emacs" ;;
+  *VSCode*) present_terminal "omadeb-install-editor vscode" ;;
+  *Zed*) present_terminal "omadeb-install-editor zed" ;;
+  *Emacs*) present_terminal "omadeb-install-editor emacs" ;;
   *) show_install_menu ;;
   esac
 }
@@ -463,7 +474,7 @@ show_install_terminal_menu() {
 
 show_install_ai_menu() {
   case $(menu "Install" "󱚤  Ollama") in
-  *Ollama*) present_terminal "omadeb-install-ollama" ;;
+  *Ollama*) present_terminal "omadeb-install-ai-ollama" ;;
   *) show_install_menu ;;
   esac
 }
@@ -588,7 +599,7 @@ show_remove_terminal_menu() {
 
 show_remove_ai_menu() {
   case $(menu "Remove AI" "󱚤  Ollama") in
-  *Ollama*) present_terminal "omadeb-remove-ollama" ;;
+  *Ollama*) present_terminal "omadeb-remove-ai-ollama" ;;
   *) show_remove_menu ;;
   esac
 }
@@ -602,7 +613,7 @@ show_update_menu() {
   *Config*) show_update_config_menu ;;
   *Themes*) present_terminal omadeb-theme-update ;;
   *Walker*) omadeb-restart-walker ;;
-  *Audio*) present_terminal omadeb-restart-pipewire ;;
+  *Audio*) present_terminal omadeb-restart-audio ;;
   *Firmware*) present_terminal omadeb-update-firmware ;;
   *Password*) present_terminal passwd ;;
   *) show_main_menu ;;
@@ -638,14 +649,19 @@ show_about() {
 show_system_menu() {
   local options="󰌾  Lock"
   [[ ! -f ~/.local/state/omadeb/toggles/suspend-off ]] && options="$options\n󰒲  Suspend"
-  options="$options\n󰌾  Logout\n󰜉  Restart\n󰐥  Shutdown"
+  options="$options\n󰌾  Logout\n󰜉  Restart"
+  if [[ $(busctl call org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager CanRebootToFirmwareSetup 2>/dev/null) == 's "yes"' ]]; then
+    options="$options\n  Firmware"
+  fi
+  options="$options\n󰐥  Shutdown"
 
   case $(menu "System" "$options") in
   *Lock*) omadeb-system-lock ;;
   *Suspend*) systemctl suspend ;;
-  *Logout*) omadeb-system-logout ;;
-  *Restart*) omadeb-system-reboot ;;
-  *Shutdown*) omadeb-system-shutdown ;;
+  *Logout*) omadeb-system logout ;;
+  *Restart*) omadeb-system reboot ;;
+  *Firmware*) omadeb-system firmware ;;
+  *Shutdown*) omadeb-system shutdown ;;
   *) back_to show_main_menu ;;
   esac
 }

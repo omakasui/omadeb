@@ -82,9 +82,9 @@ omadeb-gnome-keybinding-add 'Clear reminders' 'omadeb-reminder clear' '<Super><S
 omadeb-gnome-keybinding-add 'Activity' 'omadeb-launch-tui btop' '<Super><Shift>t'
 
 # Control Apple Display brightness
-omadeb-gnome-keybinding-add 'Apple Brightness down' "omadeb-brightness-apple-display -5000" '<Control>F1'
-omadeb-gnome-keybinding-add 'Apple Brightness up' "omadeb-brightness-apple-display +5000" '<Control>F2'
-omadeb-gnome-keybinding-add 'Apple Brightness max' "omadeb-brightness-apple-display +60000" '<Control><Shift>F2'
+omadeb-gnome-keybinding-add 'Apple Brightness down' "omadeb-brightness-display-apple -5000" '<Control>F1'
+omadeb-gnome-keybinding-add 'Apple Brightness up' "omadeb-brightness-display-apple +5000" '<Control>F2'
+omadeb-gnome-keybinding-add 'Apple Brightness max' "omadeb-brightness-display-apple +60000" '<Control><Shift>F2'
 
 # Application bindings
 omadeb-gnome-keybinding-add 'Terminal' 'xdg-terminal-exec' '<Super>Return'

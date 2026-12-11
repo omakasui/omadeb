@@ -108,7 +108,7 @@ cat $(which omadeb-theme-set)
 | `omadeb-theme-*`            | Theme management                          | `omadeb-theme-set <name>`     |
 | `omadeb-install-*`          | Install optional software                 | `omadeb-install-docker-dbs`   |
 | `omadeb-launch-*`           | Launch apps                               | `omadeb-launch-browser`       |
-| `omadeb-cmd-*`              | System commands                           | `omadeb-system-shutdown`      |
+| `omadeb-cmd-*`              | System commands                           | `omadeb-system shutdown`      |
 | `omadeb-font-*`             | Font management                           | `omadeb-font-set <name>`      |
 | `omadeb-gnome-keybinding-*` | Keybinding management                     | `omadeb-gnome-keybinding-add` |
 | `omadeb-update`             | System update                             | `omadeb-update`               |
@@ -332,9 +332,9 @@ gsettings set org.gnome.settings-daemon.plugins.color night-light-temperature 40
 ```bash
 omadeb-update                  # Full system update (Ubuntu + Omadeb)
 omadeb-state                   # Show Omadeb state/version
-omadeb-system-shutdown            # Shutdown
-omadeb-system-reboot              # Reboot
-omadeb-system-logout              # Logout
+omadeb-system shutdown            # Shutdown
+omadeb-system reboot              # Reboot
+omadeb-system logout              # Logout
 omadeb-system-lock         # Lock screen
 ```
 
@@ -380,7 +380,7 @@ This skill intentionally does not cover Omadeb source development. Do not use th
 
 - "Change my theme to catppuccin" -> `omadeb-theme-set catppuccin`
 - "Add a keybinding for Ctrl+Alt+E to open file manager" -> `omadeb-gnome-keybinding-add "File Manager" "nautilus" "<Primary><Alt>e"`
-- "Install Visual Studio Code" -> `omadeb-install-vscode`
+- "Install Visual Studio Code" -> `omadeb-install-editor vscode`
 - "Make the terminal font bigger" -> `omadeb-font-size-set 12`
 - "Set up night light to turn on automatically" -> `gsettings set org.gnome.settings-daemon.plugins.color night-light-enabled true; gsettings set org.gnome.settings-daemon.plugins.color night-light-schedule-automatic true`
 - "Customize the tokyo-night theme colors" -> Create `~/.config/omadeb/themes/tokyo-night-custom/` by copying from stock, then edit

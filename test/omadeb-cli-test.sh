@@ -66,7 +66,7 @@ pass "commands --all does not crash"
 "$CLI" commands --all --json | jq -e '.commands[] | select(.route == "omadeb dev add migration" and .summary != "undocumented")' >/dev/null
 pass "dev commands are discoverable and documented"
 
-"$CLI" commands --all --json | jq -e '.commands[] | select(.route == "omadeb dev benchmark")' >/dev/null
+"$CLI" commands --all --json | jq -e '.commands[] | select(.route == "omadeb dev benchmark cli")' >/dev/null
 pass "benchmark command is discoverable in all commands"
 
 "$CLI" commands --json | jq -e '.commands[] | select(.binary == "omadeb-pkg-add" and .route == "omadeb install package" and .filename_route == "omadeb pkg add" and (.routes | index("omadeb pkg add")))' >/dev/null
@@ -159,9 +159,9 @@ assert_output_contains "fallback route resolves to curated metadata" "$output" "
 assert_output_contains "fallback route shows canonical route" "$output" "omadeb install package <packages...>"
 
 output=$("$CLI" system reboot --help)
-assert_output_contains "system command help is safe" "$output" "omadeb-system-reboot"
+assert_output_contains "system command help is safe" "$output" "omadeb-system"
 
-output=$("$CLI" dev benchmark --repeat=1)
+output=$("$CLI" dev benchmark cli --repeat=1)
 assert_output_contains "benchmark command runs" "$output" "Omadeb CLI benchmark"
 
 "$CLI" theme list >/dev/null
@@ -180,7 +180,7 @@ for binary in \
   omadeb-update \
   omadeb-theme-set \
   omadeb-font-list \
-  omadeb-system-reboot \
+  omadeb-system \
   omadeb-pkg-add; do
   [[ -x $ROOT/bin/$binary ]] || fail "binary is executable: $binary"
   pass "binary is executable: $binary"

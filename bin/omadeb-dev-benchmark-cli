@@ -2,7 +2,7 @@
 
 # omadeb:summary=Measure Omadeb CLI response times
 # omadeb:args=[--repeat=<count>]
-# omadeb:examples=omadeb dev benchmark | omadeb dev benchmark --repeat=10
+# omadeb:examples=omadeb dev benchmark cli | omadeb dev benchmark cli --repeat=10
 
 set -euo pipefail
 
@@ -13,7 +13,7 @@ REPEAT=5
 show_help() {
   cat <<'EOF'
 Usage:
-  omadeb dev benchmark [--repeat=<count>]
+  omadeb dev benchmark cli [--repeat=<count>]
 
 Measure response times for common Omadeb CLI surfaces.
 

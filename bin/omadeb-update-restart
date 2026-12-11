@@ -18,11 +18,11 @@ done
 if [[ -f $HOME/.local/state/omadeb/reboot-required || -f /var/run/reboot-required ]]; then
   echo
   if gum confirm "Updates require reboot. Ready?"; then
-    omadeb-system-reboot
+    omadeb-system reboot
   fi
 elif [[ -f $HOME/.local/state/omadeb/logout-required ]]; then
   echo
   if gum confirm "Updates require logout. Ready?"; then
-    omadeb-system-logout
+    omadeb-system logout
   fi
 fi
