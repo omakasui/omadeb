@@ -2,7 +2,6 @@
 mkdir -p ~/.local/state/omadeb
 touch ~/.local/state/omadeb/first-run.mode
 
-# Register systemd user service to auto-run first-run script on next login
 mkdir -p ~/.config/systemd/user
 cat > ~/.config/systemd/user/omadeb-first-run.service <<EOF
 [Unit]

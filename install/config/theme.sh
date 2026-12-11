@@ -1,7 +1,6 @@
 # User themes live here; a reinstall keeps them.
 mkdir -p ~/.config/omadeb/themes
 
-# Set initial theme
 omadeb-theme-set "Tokyo Night"
 
 # Set specific app links for current theme

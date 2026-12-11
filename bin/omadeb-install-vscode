@@ -20,5 +20,4 @@ omadeb-pkg-add code
 
 mkdir -p ~/.config/Code/User
 
-# Apply Omadeb theme to VSCode
 omadeb-theme-set-vscode
