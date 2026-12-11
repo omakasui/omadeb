@@ -23,11 +23,13 @@ fzf
 
 gh
 gir1.2-gtop-2.0
+git
 gnome-shell-extension-manager
 gnome-software-plugin-flatpak
 gnome-sushi
 gnome-tweaks
 gpg
+gum
 
 imagemagick
 imv
@@ -44,6 +46,7 @@ mpv
 nautilus-open-any-terminal
 
 omadeb-nvim
+omadeb-settings
 omadeb-walker
 
 pinta
