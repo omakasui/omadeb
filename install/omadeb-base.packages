@@ -2,20 +2,12 @@
 
 alacritty
 asdcontrol
-autoconf
 
 bat
-bison
 btop
-build-essential
 
-cargo
 chromium
-clang
-cmake
 curl
-
-default-libmysqlclient-dev
 
 eza
 
@@ -30,7 +22,6 @@ fonts-cascadia-mono-nf
 fzf
 
 gh
-gir1.2-clutter-1.0
 gir1.2-gtop-2.0
 gnome-shell-extension-manager
 gnome-software-plugin-flatpak
@@ -45,18 +36,7 @@ jq
 
 lazydocker
 lazygit
-libffi-dev
-libgdbm-dev
-libjemalloc2
-libmagickwand-dev
-libncurses-dev
-libpq-dev
-libreadline-dev
 libreoffice
-libsqlite3-0
-libssl-dev
-libvips42t64
-libyaml-dev
 localsend
 
 mpv
@@ -68,21 +48,15 @@ omadeb-walker
 
 pinta
 pipx
-pkg-config
 plocate
 plymouth-themes
-postgresql-client
-postgresql-client-common
 python3-nautilus
 python3-pip
 
 ripgrep
-rustc
 
-sqlite3
 starship
 
-tlp
 tmux
 
 ufw
@@ -98,5 +72,4 @@ yaru-theme-icon
 yaru-theme-sound
 yaru-theme-gnome-shell
 
-zlib1g-dev
 zoxide
