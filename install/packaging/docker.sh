@@ -13,7 +13,7 @@ Signed-By: /etc/apt/keyrings/docker.asc
 EOF
 fi
 
-sudo apt-get update
+omadeb-apt update
 
 # Remove any conflicting packages that may interfere with Docker installation
 omadeb-pkg-drop docker.io docker-compose docker-doc docker-buildx podman-docker containerd runc

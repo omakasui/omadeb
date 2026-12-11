@@ -18,5 +18,5 @@ Signed-By: /usr/share/keyrings/google-chrome.gpg
 EOF
 fi
 
-sudo apt-get update
+omadeb-apt update
 omadeb-pkg-add google-chrome-stable
