@@ -3,14 +3,11 @@ gext install tactile@lundal.io
 gext install just-perfection-desktop@just-perfection
 gext install blur-my-shell@aunetx
 gext install space-bar@luchrioh
-gext install undecorate@sun.wxg@gmail.com
 gext install tophat@fflewddur.github.io
 gext install AlphabeticalAppGrid@stuarthayhurst
 gext install gnome-ui-tune@itstime.tech
-gext install quick-settings-tweaks@qwreey
 gext install icon-launcher@omakasui.org
 gext install user-theme@gnome-shell-extensions.gcampax.github.com
-gext install rounded-window-corners@fxgn
 
 # The settings below need the schemas of the extensions just installed.
 omadeb-gnome-extension-schemas
@@ -65,10 +62,3 @@ gsettings set org.gnome.shell.extensions.alphabetical-app-grid folder-order-posi
 ICON_PATH="$HOME/.config/omadeb/branding/icon-launcher.png"
 gsettings set org.gnome.shell.extensions.icon-launcher custom-icon-path "$ICON_PATH"
 gsettings set org.gnome.shell.extensions.icon-launcher custom-command 'omadeb-menu'
-
-# Configure Rounded Window Corners Reborn
-gsettings set org.gnome.shell.extensions.rounded-window-corners-reborn border-width 2
-gsettings set org.gnome.shell.extensions.rounded-window-corners-reborn skip-libadwaita-app false
-gsettings set org.gnome.shell.extensions.rounded-window-corners-reborn skip-libhandy-app false
-gsettings set org.gnome.shell.extensions.rounded-window-corners-reborn tweak-kitty-terminal true
-gsettings set org.gnome.shell.extensions.rounded-window-corners-reborn blacklist "['dev.benz.walker']"

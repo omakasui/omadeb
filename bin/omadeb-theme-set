@@ -110,11 +110,9 @@ fi
 
 omadeb-restart-btop
 omadeb-restart-terminal
-omadeb-restart-zellij
 omadeb-restart-opencode
 
 omadeb-theme-set-gnome
-omadeb-theme-set-gnome-extensions
 omadeb-theme-set-vscode
 
 omadeb-hook theme-set "$THEME_NAME" >/dev/null
