@@ -61,13 +61,7 @@ fi
 
 # NVim
 echo -e "\e[32m\nChange to omadeb-nvim package\e[0m"
-if omadeb-pkg-present omadeb-nvim; then
-  omadeb-pkg-add omadeb-nvim
-else
-  omadeb-pkg-add omadeb-nvim
-  # Will trigger to overwrite configs or not to pickup new hot-reload themes
-  omadeb-setup-nvim
-fi
+omadeb-pkg-add omadeb-nvim
 
 # Nautilus
 echo -e "\e[32m\nNautilus now handles all terminals...\e[0m"
@@ -81,7 +75,7 @@ fi
 omadeb-pkg-add nautilus-open-any-terminal
 
 # Set the default terminal for the nautilus-open-any-terminal extension
-DEFAULT_TERMINAL=$(omadeb-terminal-current)
+DEFAULT_TERMINAL=$(omadeb-default-terminal)
 DEFAULT_TERMINAL=${DEFAULT_TERMINAL,,}
 
 gsettings set com.github.stunkymonkey.nautilus-open-any-terminal terminal "${DEFAULT_TERMINAL}"

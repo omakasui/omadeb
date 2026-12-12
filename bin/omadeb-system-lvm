@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# omadeb:summary=Succeed when a filesystem in fstab sits on LVM or device mapper, where Omadeb leaves Plymouth alone.
+
+[[ -f /etc/fstab ]] && grep -Pq '/dev/(mapper/|disk/by-id/dm)' /etc/fstab

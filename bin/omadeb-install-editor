@@ -1,0 +1,37 @@
+#!/bin/bash
+
+# omadeb:summary=Install an editor from the Omadeb menu: VS Code with the current theme, Zed, or Doom Emacs.
+# omadeb:args=<vscode|zed|emacs>
+# omadeb:examples=omadeb install editor zed
+# omadeb:requires-sudo=true
+
+set -e
+
+case $1 in
+vscode)
+  echo "Installing Visual Studio Code..."
+  omadeb-apt-source-add vscode
+  omadeb-apt update
+  omadeb-pkg-add code
+
+  mkdir -p ~/.config/Code/User
+  omadeb-theme-set-vscode
+  ;;
+zed)
+  echo "Installing Zed..."
+  omadeb-pkg-add zed
+  ;;
+emacs)
+  echo "Installing Doom Emacs..."
+  omadeb-pkg-add emacs
+
+  if [[ ! -d ~/.config/emacs ]]; then
+    git clone --depth 1 https://github.com/doomemacs/doomemacs ~/.config/emacs
+  fi
+  ~/.config/emacs/bin/doom install
+  ;;
+*)
+  echo "Usage: omadeb-install-editor <vscode|zed|emacs>" >&2
+  exit 1
+  ;;
+esac

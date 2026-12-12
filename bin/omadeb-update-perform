@@ -5,11 +5,24 @@
 
 set -e
 
-# The update runs in a pseudo-terminal recorded to the log: gum still sees a
-# terminal and draws its prompts, and the log gets everything shown.
+# Recorded in a pseudo-terminal, so gum still draws its prompts.
 if [[ -z ${OMADEB_UPDATE_LOGGED:-} ]]; then
   exec env OMADEB_UPDATE_LOGGED=1 script -qefc "$(printf '%q ' "$0" "$@")" /tmp/omadeb-update.log
 fi
+
+# One update at a time; see omadeb-update-lock.
+if [[ -z ${OMADEB_UPDATE_LOCKED:-} ]]; then
+  exec omadeb-update-lock "$0" "$@"
+fi
+
+# Package work must not be cut short by a suspend.
+if [[ -z ${OMADEB_UPDATE_AWAKE:-} ]]; then
+  exec omadeb-update-stay-awake "$0" "$@"
+fi
+
+omadeb-update-requires-free-space
+
+omadeb-update-authorize $$
 
 omadeb-update-keyring
 omadeb-update-system-pkgs

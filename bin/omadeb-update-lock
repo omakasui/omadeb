@@ -1,0 +1,33 @@
+#!/bin/bash
+
+# omadeb:summary=Run a command while holding the Omadeb update lock.
+# omadeb:args=<command> [args...]
+# omadeb:hidden=true
+
+# One update, migration or branch switch at a time. Nested steps see
+# OMADEB_UPDATE_LOCKED. -o keeps the lock from services the update restarts;
+# 222 is the exit code on conflict.
+
+if (($# == 0)); then
+  echo "Usage: omadeb-update-lock <command> [args...]" >&2
+  exit 2
+fi
+
+if [[ -n ${OMADEB_UPDATE_LOCKED:-} ]]; then
+  exec "$@"
+fi
+
+# The runtime folder is private to the user; without one, use the state folder.
+lock_dir="${XDG_RUNTIME_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/omadeb}"
+mkdir -p "$lock_dir"
+lock_file="$lock_dir/omadeb-update.lock"
+
+flock -n -o -E 222 "$lock_file" env OMADEB_UPDATE_LOCKED=1 "$@"
+status=$?
+
+if ((status == 222)); then
+  echo "Another Omadeb update is running: wait for it to finish, then try again." >&2
+  exit 1
+fi
+
+exit "$status"

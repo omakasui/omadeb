@@ -1,4 +1,3 @@
-# Ensure we have gum available
 if ! command -v gum &> /dev/null; then
   omadeb-pkg-add gum
 fi

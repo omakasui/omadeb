@@ -1,5 +1,0 @@
-#!/bin/bash
-
-# omadeb:summary=Get the current terminal emulator in use.
-
-omadeb-terminal-desktop-id | sed 's/\.desktop$//'
