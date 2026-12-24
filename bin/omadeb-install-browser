@@ -33,7 +33,7 @@ brave)
   ;;
 firefox)
   # Mozilla's repository, pinned above Debian's packages.
-  # The policies come from omadeb-base, in /etc/firefox/policies.
+  # The policies come from omadeb-settings, in /etc/firefox/policies.
   echo "Installing Firefox..."
   install_from_source mozilla firefox
   name="Firefox"
