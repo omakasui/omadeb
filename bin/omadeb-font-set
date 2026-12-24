@@ -20,8 +20,4 @@ mkdir -p ~/.local/state/omadeb/current/font
 echo "$font_name" >~/.local/state/omadeb/current/font/name
 omadeb-font-apply
 
-if pgrep -x ghostty >/dev/null; then
-  omadeb-notification-send -g "" -u low "You must restart Ghostty to see font change"
-fi
-
 omadeb-hook font-set "$font_name"
