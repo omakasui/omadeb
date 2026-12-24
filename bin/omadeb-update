@@ -7,6 +7,11 @@
 
 set -e
 
+if (($# > 0)) && [[ $1 != "-y" ]]; then
+  echo "Usage: omadeb-update [-y]" >&2
+  exit 1
+fi
+
 # One update at a time; see omadeb-update-lock.
 if [[ -z ${OMADEB_UPDATE_LOCKED:-} ]]; then
   exec omadeb-update-lock "$0" "$@"
