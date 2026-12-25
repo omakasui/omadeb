@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# omadeb:summary=Remove a third-party apt source added with omadeb-apt-source-add, with its key and pin.
+# omadeb:args=<name>
+# omadeb:examples=omadeb-apt-source-remove vscode
+# omadeb:requires-sudo=true
+# omadeb:hidden=true
+
+OMADEB_PATH="${OMADEB_PATH:-$HOME/.local/share/omadeb}"
+
+name="${1:?usage: omadeb-apt-source-remove <name>}"
+definition="$OMADEB_PATH/default/apt-sources/$name.sources"
+
+sudo rm -f \
+  "/etc/apt/sources.list.d/$name.sources" \
+  "/etc/apt/keyrings/$name.gpg" \
+  "/etc/apt/preferences.d/$name"
+
+# The Vendor-Default file written by omadeb-apt-source-add.
+if [[ -f $definition ]]; then
+  vendor_default=$(sed -n 's/^# Vendor-Default: //p' "$definition")
+
+  if [[ -n $vendor_default ]]; then
+    sudo rm -f "$vendor_default"
+  fi
+fi

@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# omadeb:summary=Install a service app offered by the Omadeb menu.
+# omadeb:args=<bitwarden|dropbox|spotify>
+# omadeb:examples=omadeb install service spotify
+# omadeb:requires-sudo=true
+
+case $1 in
+bitwarden)
+  echo "Installing Bitwarden..."
+  omadeb-pkg-add bitwarden
+  ;;
+dropbox)
+  echo "Installing Dropbox..."
+  omadeb-pkg-add nautilus-dropbox
+  ;;
+spotify)
+  echo "Installing Spotify..."
+  omadeb-apt-source-add spotify || exit 1
+  omadeb-apt update
+  omadeb-pkg-add spotify-client
+
+  # The package keeps its launcher outside the applications folder.
+  if [[ ! -f /usr/share/applications/spotify.desktop ]]; then
+    sudo ln -s /usr/share/spotify/spotify.desktop /usr/share/applications/spotify.desktop
+  fi
+  ;;
+*)
+  echo "Usage: omadeb-install-service <bitwarden|dropbox|spotify>" >&2
+  exit 1
+  ;;
+esac

@@ -16,8 +16,8 @@ export XCURSOR_THEME="Yaru"
 export TERMINAL=xdg-terminal-exec
 
 # Gum
-if [ -f "$HOME/.config/omadeb/current/theme/gum.env" ]; then
-  source $HOME/.config/omadeb/current/theme/gum.env
+if [ -f "$HOME/.local/state/omadeb/current/theme/gum.env" ]; then
+  source $HOME/.local/state/omadeb/current/theme/gum.env
 fi
 
 # Omadeb

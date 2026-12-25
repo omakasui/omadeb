@@ -1,9 +1,18 @@
 #!/bin/bash
 
-# omadeb:summary=Overwrite the user config for the Plymouth drive decryption and boot sequence with the Omadeb default and rebuild it.
+# omadeb:summary=Overwrite the Plymouth boot theme with the Omadeb default and rebuild the initramfs.
 # omadeb:requires-sudo=true
 
-sudo cp ~/.local/share/omadeb/default/plymouth/* /usr/share/plymouth/themes/omadeb/
-sudo update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/omadeb/omadeb.plymouth 100
-sudo update-alternatives --set default.plymouth /usr/share/plymouth/themes/omadeb/omadeb.plymouth
+# Plymouth may break encrypted boot on LVM: the boot screen stays as it is.
+if omadeb-system-lvm; then
+  echo "LVM detected: the boot screen stays as it is."
+  exit 0
+fi
+
+sudo mkdir -p /usr/share/plymouth/themes/omadeb
+sudo find "$OMADEB_PATH/default/plymouth" -maxdepth 1 -type f -exec cp -t /usr/share/plymouth/themes/omadeb/ {} +
+
+# Debian picks the theme in /etc/plymouth/plymouthd.conf.
+sudo plymouth-set-default-theme omadeb
+
 sudo update-initramfs -u

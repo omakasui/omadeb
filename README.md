@@ -1,17 +1,23 @@
 # Omadeb
 
-Omadeb is a Modern, Elegant, Development-Focused Setup for *Debian (trixie)* and *Gnome*.
+Omadeb turns a fresh install of Debian 13 with GNOME into a complete development environment with one command. It brings the spirit of [Omakub](https://github.com/omacom/omakub) to Debian, next to its sibling for Ubuntu, [Omabuntu](https://github.com/omakasui/omabuntu).
+
+It is a layer on top of Debian that takes care of the terminal, the keyboard and the themes, and leaves the rest to you.
 
 ## Documentation
 
-You can find everything you need to use Omadeb in the [manual](https://omadeb.omakasui.org/manual).
-
-## License
-
-Omadeb is released under the [MIT License](https://opensource.org/licenses/MIT).
+Everything about using Omadeb is in the [manual](https://omadeb.omakasui.org/manual).
 
 ## Contributing
 
-Omadeb welcomes contributions that extend existing functionality without compromising compatibility with the base project.
+Fixes are welcome as pull requests. For anything larger, open an [issue](https://github.com/omakasui/omadeb/issues) first: [PRINCIPLES.md](PRINCIPLES.md) explains what gets in and why.
 
-If you want to contribute to improving the manual, here is the [repository with the docs](https://github.com/omakasui/omadeb.omakasui.org).
+The manual lives in [omakasui.org](https://github.com/omakasui/omakasui.org), with the other sites.
+
+## Credits
+
+Omadeb shares most of its code with Omabuntu. Both take ideas and code from [Omakub](https://github.com/omacom/omakub) and [Omarchy](https://github.com/omacom/omarchy), under the MIT License. The copyright notice is in [LICENSE](LICENSE).
+
+## License
+
+Omadeb is released under the [MIT License](LICENSE).

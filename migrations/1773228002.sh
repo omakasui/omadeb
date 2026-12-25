@@ -8,15 +8,12 @@ if [[ -f /etc/apt/sources.list.d/omakasui.list ]]; then
   sudo rm -f /etc/apt/sources.list.d/omakasui.list
 fi
 
-curl -fsSL https://keyrings.omakasui.org/omakasui-packages.gpg.key \
-  | gpg --dearmor \
-  | sudo tee /usr/share/keyrings/omakasui-packages.gpg > /dev/null
-
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/omakasui-packages.gpg] \
-  https://packages.omakasui.org $(. /etc/os-release && echo $VERSION_CODENAME) main" \
-  | sudo tee /etc/apt/sources.list.d/omakasui.list > /dev/null
-
-sudo apt update
+# The keyring packages ship the signing keys and sources of both archives.
+if [[ $(omadeb-version-branch) == "dev" ]]; then
+  omadeb-refresh-apt dev
+else
+  omadeb-refresh-apt stable
+fi
 
 # Refresh Omakasui's Yaru-theme to pick up new hot-reload themes
 echo -e "\e[32m\nRefresh Omakasui's Yaru-theme\e[0m"
@@ -61,13 +58,7 @@ fi
 
 # NVim
 echo -e "\e[32m\nChange to omadeb-nvim package\e[0m"
-if omadeb-pkg-present omadeb-nvim; then
-  omadeb-pkg-add omadeb-nvim
-else
-  omadeb-pkg-add omadeb-nvim
-  # Will trigger to overwrite configs or not to pickup new hot-reload themes
-  omadeb-setup-nvim
-fi
+omadeb-pkg-add omadeb-nvim
 
 # Nautilus
 echo -e "\e[32m\nNautilus now handles all terminals...\e[0m"
@@ -81,7 +72,7 @@ fi
 omadeb-pkg-add nautilus-open-any-terminal
 
 # Set the default terminal for the nautilus-open-any-terminal extension
-DEFAULT_TERMINAL=$(omadeb-terminal-current)
+DEFAULT_TERMINAL=$(omadeb-default-terminal)
 DEFAULT_TERMINAL=${DEFAULT_TERMINAL,,}
 
 gsettings set com.github.stunkymonkey.nautilus-open-any-terminal terminal "${DEFAULT_TERMINAL}"
