@@ -43,6 +43,16 @@ fi
 
 # unattended-upgrades can hold the package lock for minutes after boot.
 echo "Installing git: this waits if the system is still installing updates..."
+
+# PackageKit holds two more locks after login, which apt does not wait for.
+for _ in {1..300}; do
+  if ! sudo lslocks --noheadings --raw --output PATH | grep -xE "/var/(lib/apt/lists|cache/apt/archives)/lock" >/dev/null; then
+    break
+  fi
+
+  sleep 2
+done
+
 sudo apt-get -o DPkg::Lock::Timeout=600 update >/dev/null
 sudo apt-get -o DPkg::Lock::Timeout=600 install -y git >/dev/null
 
@@ -51,10 +61,8 @@ if ! command -v git &>/dev/null; then
   exit 1
 fi
 
-# Use custom repo if specified, otherwise use default
 OMADEB_REPO="${OMADEB_REPO:-omakasui/omadeb}"
 
-# Use custom brand if specified, otherwise use default
 OMADEB_BRAND="${OMADEB_BRAND:-Omadeb}"
 
 echo -e "\nCloning $OMADEB_BRAND from: https://github.com/${OMADEB_REPO}.git"
@@ -64,7 +72,6 @@ if ! git clone https://github.com/$OMADEB_REPO.git ~/.local/share/omadeb >/dev/n
   exit 1
 fi
 
-# Use custom branch if instructed, otherwise default to main
 OMADEB_REF="${OMADEB_REF:-main}"
 echo -e "\e[32mUsing branch: $OMADEB_REF\e[0m"
 cd ~/.local/share/omadeb
@@ -74,9 +81,10 @@ if ! git fetch origin "${OMADEB_REF}" || ! git checkout "${OMADEB_REF}"; then
 fi
 cd -
 
-# Set channel based on branch: dev and the release candidate (rc) use the dev
-# packages, everything else uses stable.
-if [[ $OMADEB_REF == "dev" || $OMADEB_REF == "rc" ]]; then
+# dev and rc use the dev packages, other branches stable; OMADEB_CHANNEL wins.
+if [[ -n ${OMADEB_CHANNEL:-} ]]; then
+  export OMADEB_CHANNEL
+elif [[ $OMADEB_REF == "dev" || $OMADEB_REF == "rc" ]]; then
   export OMADEB_CHANNEL=dev
 else
   export OMADEB_CHANNEL=stable

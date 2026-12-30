@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# omadeb:summary=Print the Omadeb codename, based on the Debian one
+
+echo $(. /etc/os-release && echo "$VERSION_CODENAME")

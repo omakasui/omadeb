@@ -35,7 +35,6 @@ run_logged() {
   script_name=$(basename "$script" .sh)
   export CURRENT_SCRIPT="$script"
 
-  # Pick up any PATH updates
   if [[ -f $HOME/.local/state/omadeb/.env_update ]]; then
     source "$HOME/.local/state/omadeb/.env_update"
   fi
@@ -44,11 +43,20 @@ run_logged() {
 
   headline "Running: $script_name"
 
-  # Run the script — output goes to both terminal and log via tee.
-  # pipefail ensures the exit code from bash propagates through the pipe.
+  # pipefail keeps the script's exit code through tee.
   bash "$script" 2>&1 | tee -a "$OMADEB_INSTALL_LOG_FILE"
 
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] Completed: $script_name" | tee -a "$OMADEB_INSTALL_LOG_FILE"
 
   unset CURRENT_SCRIPT
+}
+
+# Run a script only on the given distro codename (e.g. noble, resolute, trixie).
+run_logged_on() {
+  local codename="$1"
+  shift
+
+  if [[ $(omadeb-version-codename) == "$codename" ]]; then
+    run_logged "$@"
+  fi
 }

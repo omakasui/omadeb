@@ -12,7 +12,6 @@ mkdir -p ~/.local/share/applications
 cp ~/.local/share/omadeb/applications/*.desktop ~/.local/share/applications/
 cp ~/.local/share/omadeb/applications/hidden/*.desktop ~/.local/share/applications/
 
-# Refresh the webapps, TUIs, and npm wrappers
 bash $OMADEB_PATH/install/packaging/icons.sh
 bash $OMADEB_PATH/install/packaging/webapps.sh
 bash $OMADEB_PATH/install/packaging/tuis.sh

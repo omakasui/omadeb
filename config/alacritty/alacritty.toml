@@ -1,16 +1,15 @@
-general.import = [ "~/.config/omadeb/current/theme/alacritty.toml" ]
+# The font and the theme come from Omadeb; settings below override them.
+[general]
+import = [
+  "~/.local/state/omadeb/current/font/alacritty.toml",
+  "~/.local/state/omadeb/current/theme/alacritty.toml",
+]
 
 [env]
 TERM = "xterm-256color"
 
 [terminal]
 osc52 = "CopyPaste"
-
-[font]
-normal = { family = "CaskaydiaMono Nerd Font", style = "Regular" }
-bold = { family = "CaskaydiaMono Nerd Font", style = "Bold" }
-italic = { family = "CaskaydiaMono Nerd Font", style = "Italic" }
-size = 9
 
 [window]
 padding.x = 14

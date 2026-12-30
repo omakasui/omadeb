@@ -4,7 +4,7 @@ gsettings set org.gnome.desktop.wm.keybindings close "['<Super>w']"
 # Make it easy to maximize like you can fill left/right
 gsettings set org.gnome.desktop.wm.keybindings maximize "['<Super>Up']"
 
-# Make it easy to resize undecorated windows
+# Resize a window from the keyboard
 gsettings set org.gnome.desktop.wm.keybindings begin-resize "['<Super>BackSpace']"
 
 # For keyboards that only have a start/stop button for music, like Logitech MX Keys Mini
@@ -82,9 +82,9 @@ omadeb-gnome-keybinding-add 'Clear reminders' 'omadeb-reminder clear' '<Super><S
 omadeb-gnome-keybinding-add 'Activity' 'omadeb-launch-tui btop' '<Super><Shift>t'
 
 # Control Apple Display brightness
-omadeb-gnome-keybinding-add 'Apple Brightness down' "omadeb-brightness-apple-display -5000" '<Control>F1'
-omadeb-gnome-keybinding-add 'Apple Brightness up' "omadeb-brightness-apple-display +5000" '<Control>F2'
-omadeb-gnome-keybinding-add 'Apple Brightness max' "omadeb-brightness-apple-display +60000" '<Control><Shift>F2'
+omadeb-gnome-keybinding-add 'Apple Brightness down' "omadeb-brightness-display-apple -5000" '<Control>F1'
+omadeb-gnome-keybinding-add 'Apple Brightness up' "omadeb-brightness-display-apple +5000" '<Control>F2'
+omadeb-gnome-keybinding-add 'Apple Brightness max' "omadeb-brightness-display-apple +60000" '<Control><Shift>F2'
 
 # Application bindings
 omadeb-gnome-keybinding-add 'Terminal' 'xdg-terminal-exec' '<Super>Return'
@@ -94,7 +94,7 @@ omadeb-gnome-keybinding-add 'Browser' 'omadeb-launch-browser --new-window' '<Shi
 omadeb-gnome-keybinding-add 'Browser (alternate)' 'omadeb-launch-browser --new-window' '<Shift><Super>Return'
 omadeb-gnome-keybinding-add 'Browser (private)' 'omadeb-launch-browser --private' '<Shift><Alt><Super>b'
 omadeb-gnome-keybinding-add 'File manager' 'nautilus --new-window' '<Shift><Super>f'
-omadeb-gnome-keybinding-add 'Docker' 'omadeb-launch-tui lazydocker' '<Super><Shift>d'
+omadeb-gnome-keybinding-add 'Docker' 'omadeb-launch-tui omadeb-launch-docker-tui' '<Super><Shift>d'
 omadeb-gnome-keybinding-add 'Music' 'spotify' '<Super><Shift>m'
 omadeb-gnome-keybinding-add 'Editor' 'omadeb-launch-editor' '<Super><Shift>n'
 

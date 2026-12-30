@@ -1,0 +1,7 @@
+Package: *
+Pin: origin "packages.mozilla.org"
+Pin-Priority: -1
+
+Package: firefox*
+Pin: origin "packages.mozilla.org"
+Pin-Priority: 1000

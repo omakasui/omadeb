@@ -1,25 +1,9 @@
-if [[ ! -f /etc/apt/sources.list.d/docker.sources ]]; then
-    [[ -f /etc/apt/keyrings/docker.asc ]] && sudo rm /etc/apt/keyrings/docker.asc
-    sudo install -m 0755 -d /etc/apt/keyrings
-    sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
-    sudo chmod a+r /etc/apt/keyrings/docker.asc
-    sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
-Types: deb
-URIs: https://download.docker.com/linux/debian
-Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
-Components: stable
-Architectures: $(dpkg --print-architecture)
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
-fi
-
-sudo apt-get update
-
-# Remove any conflicting packages that may interfere with Docker installation
+# Docker's own packages replace these: installed together, apt refuses or mixes them.
 omadeb-pkg-drop docker.io docker-compose docker-doc docker-buildx podman-docker containerd runc
-# Install Docker packages
-omadeb-pkg-add docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
 
-# ufw-docker depends on docker.io | docker-ce: installed after docker-ce, apt
-# does not pull docker.io, whose buildx clashes with docker-buildx-plugin.
-omadeb-pkg-add ufw-docker
+# docker-ce first, so the docker-ce | docker.io dependency of omadeb-docker and
+# ufw-docker never picks docker.io, which clashes with buildx. omadeb-docker
+# recommends buildx, compose, lazydocker and ufw-docker, and holds the daemon
+# settings; no docker group (see omadeb-sudo-docker).
+omadeb-pkg-add docker-ce docker-ce-cli containerd.io
+omadeb-pkg-add omadeb-docker

@@ -17,7 +17,6 @@ bash $OMADEB_PATH/install/config/walker-elephant.sh
 omadeb-gnome-keybinding-drop 'Omadeb Background Next'
 omadeb-gnome-keybinding-add 'Omadeb Background Next' 'omadeb-menu background' '<Super><Control>space'
 
-bash $OMADEB_PATH/install/first-run/elephant.sh
 
 # Require a logout to apply the new keybinding and menu changes
 omadeb-state set logout-required

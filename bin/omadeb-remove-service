@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# omadeb:summary=Remove a service app installed from the Omadeb menu.
+# omadeb:args=<bitwarden|dropbox|spotify>
+# omadeb:examples=omadeb remove service dropbox
+# omadeb:requires-sudo=true
+
+case $1 in
+bitwarden)
+  echo "Removing Bitwarden..."
+  omadeb-pkg-drop bitwarden
+  ;;
+dropbox)
+  echo "Removing Dropbox..."
+  dropbox stop 2>/dev/null || true
+  omadeb-pkg-drop nautilus-dropbox
+  # The daemon nautilus-dropbox downloaded; synced files in ~/Dropbox stay.
+  rm -rf ~/.dropbox-dist
+  ;;
+spotify)
+  echo "Removing Spotify..."
+  omadeb-pkg-drop spotify-client
+  sudo rm -f /usr/share/applications/spotify.desktop
+  omadeb-apt-source-remove spotify
+  ;;
+*)
+  echo "Usage: omadeb-remove-service <bitwarden|dropbox|spotify>"
+  exit 1
+  ;;
+esac
